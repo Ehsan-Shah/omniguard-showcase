@@ -1,5 +1,7 @@
 # OmniGuard AI
 
+![OmniGuard AI — Customer Operations Intelligence & QA Platform](assets/banner.webp)
+
 **Local-first QA and compliance auditing for BPO and customer-support teams.**
 
 OmniGuard AI checks calls, chats and tickets against a company's own policy, shows the exact evidence behind every finding, and sends uncertain cases to a human reviewer. The AI runs on the customer's own machine, so recordings and transcripts never leave their network.
