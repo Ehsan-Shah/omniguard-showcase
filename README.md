@@ -14,6 +14,10 @@ QA teams in BPOs review only a small sample of calls and chats by hand. Mistakes
 
 ## What OmniGuard does
 
+![OmniGuard AI overview dashboard](assets/dashboard.webp)
+
+<sub>Real product screenshot with demo data.</sub>
+
 | Area | What it does |
 |---|---|
 | Policy to rules | Upload a policy (PDF, DOCX, TXT). OmniGuard turns it into checkable rules, with versioned drafts and an approval step. |
