@@ -22,14 +22,14 @@ QA teams in BPOs review only a small sample of calls and chats by hand. Mistakes
 |---|---|
 | Policy to rules | Upload a policy (PDF, DOCX, TXT). OmniGuard turns it into checkable rules, with versioned drafts and an approval step. |
 | Rule check templates | Ready-made checks: opening greeting, identity verification, refund handling, never asking for a password, closing. |
-| Call audits | Speech-to-text on the local machine. For stereo dialer recordings, agent and customer sides are separated. |
-| Chat and ticket audits | Single items or bulk import from CSV. |
+| Call audits | Speech-to-text on the local machine. For stereo dialer recordings, agent and customer sides can be separated (set once per dialer). |
+| Chat, ticket and order audits | Audit one item at a time, or import calls, chats and order/refund cases in bulk. |
 | Evidence for every finding | Each pass or fail shows the exact words it was based on. Findings cannot be edited after the fact. |
-| PII masking | CNIC, phone numbers and similar data are masked before evaluation. |
+| PII masking | CNIC, phone numbers, emails, card and bank account numbers and addresses are masked before evaluation. |
 | Human review | Uncertain or high-risk results go to a review queue instead of being guessed. |
 | Shadow QA | Compare OmniGuard's results with your human QA team's scores to measure agreement before relying on it. |
 | Reports | Agent scorecards, compliance and risk views, high-risk alerts, CSV export and print to PDF. |
-| Data retention | Raw text is masked after a set period (default 90 days). Daily database backups with a restore check. |
+| Data retention | Raw text is masked after a set period (default 90 days). Daily database backups, with restore tested. |
 
 ## How it runs
 
@@ -41,8 +41,8 @@ flowchart LR
     A --> D[(PostgreSQL)]
     A --> Q[Job queue]
     Q --> K[Worker]
-    K --> O[Ollama<br/>local LLM]
-    K --> S[faster-whisper<br/>local speech-to-text]
+    A --> L[Local AI<br/>Ollama LLM + faster-whisper]
+    K --> L
 ```
 
 Everything above runs inside the customer's environment. There is no call to an outside AI API.
@@ -63,7 +63,7 @@ Everything above runs inside the customer's environment. There is no call to an 
 - 208 automated backend tests and 27 web tests passing.
 - Secret scan (gitleaks): no secrets in code.
 - Load test: 100 concurrent connections for 10 seconds on the web app and session API with 0 errors.
-- Lighthouse (mobile, slow network): Performance 91–95.
+- Lighthouse (landing page, mobile, slow network): Performance 91–95.
 
 These checks cover the engineering. Accuracy on real BPO data has not been measured yet: that is what the pilot below is for.
 
